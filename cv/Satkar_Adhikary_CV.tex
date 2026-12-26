@@ -1,0 +1,201 @@
+%-------------------------
+% Satkar Adhikary - general CV, downloadable from the portfolio site
+% Based on the "Jake's Resume" layout (MIT), same style as Satkar_CV.pdf
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Satkar Adhikary} \\ \vspace{2pt}
+    \small Full-Stack Developer $\cdot$ TypeScript, React/Next.js, PostgreSQL, Cloudflare, AWS \\ \vspace{2pt}
+    \small Kathmandu, Nepal (Remote) $|$
+    \href{mailto:satkaradh2@gmail.com}{satkaradh2@gmail.com} $|$
+    \href{https://github.com/satkar-adh}{github.com/satkar-adh} $|$
+    \href{https://www.linkedin.com/in/satkar-adhikary-812194208/}{LinkedIn}
+\end{center}
+
+%-----------SUMMARY-----------
+\section{Summary}
+\small{Full-stack developer who builds with TypeScript, React/Next.js, PostgreSQL and serverless edge platforms. First engineering hire at Binaytara, where I oversaw the full software development lifecycle of in-house products, from planning to deployment and the servers they run on. Outside work I ship my own apps end to end, from the Postgres schema to the UI.}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Full-Stack Developer, Binaytara}{Jan 2024 -- Present}
+      {Bellevue, WA (Remote from Kathmandu)}{}
+      \resumeItemListStart
+        \resumeItem{Joined as the first engineering hire and oversaw the full software development lifecycle of in-house products, including a medical journal submission, peer review and publishing platform that reduced operational costs by 90\%}
+        \resumeItem{Built an MCP server with around 50 tools that lets AI assistants answer questions and do admin work across the learning, abstract and journal platforms}
+        \resumeItem{Used AI models and RAG with LLMs and vector embeddings to extract, vectorize and enable interactive querying of medical journals, significantly reducing editorial workload}
+        \resumeItem{Developed a custom email campaign platform with a drag-and-drop builder, audience segments, scheduled sends and event-triggered drip sequences for healthcare professionals}
+        \resumeItem{Integrated ACCME, ACPE and CrossRef APIs to ensure compliance with medical education standards}
+        \resumeItem{Set up and ran an Nginx server on AWS EC2 for workloads that do not fit on Cloudflare, such as the Strapi CMS, with S3 buckets, PM2 and Bash deployment scripts}
+        \resumeItem{\textbf{Technologies:} HTML, CSS, JS, React, Next.js, Python, PostgreSQL, REST APIs, LangChain, Cloudflare Workers, Nginx, AWS EC2, S3}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Freelance Full-Stack Developer (Part-time Contract)}{Oct 2024 -- Dec 2024}
+      {Remote}{}
+      \resumeItemListStart
+        \resumeItem{Developed a full-stack web application from scratch using React and JavaScript, delivering end-to-end features based on client requirements}
+        \resumeItem{Built responsive UI components and optimized frontend performance for a smooth cross-device experience}
+        \resumeItem{Implemented backend APIs and integrated them with the frontend to support core workflows and data persistence}
+        \resumeItem{Deployed the application on AWS, configuring infrastructure for production readiness}
+        \resumeItem{\textbf{Technologies:} HTML, CSS, JavaScript, React, REST APIs, AWS EC2, S3}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------CONTENT & OPEN SOURCE-----------
+\section{Personal Projects}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {\textbf{auto-vid} -- Automated developer-education Shorts (co-creator)}{2026}
+      {TypeScript, React 19, Remotion, Cloudflare Workers, GitHub Actions, LLM APIs, Edge TTS}{}
+      \resumeItemListStart
+        \resumeItem{Built a serverless video pipeline: a Telegram command (\texttt{/code}, \texttt{/explain}, \texttt{/sd}) hits a Cloudflare Worker, which dispatches a GitHub Actions job that writes the script with an LLM, generates a voiceover with word-level timings, and renders a 1080$\times$1920 MP4 in Remotion (React). No servers and no paid APIs are required}
+        \resumeItem{Designed visuals that teach: code typed out line by line with Shiki syntax highlighting, \emph{algorithm races} that actually run both algorithms so the video cannot lie, and system-design diagrams where traffic flows, components fail and the design fixes them. Every element appears on the narrator's cue word}
+        \resumeItem{Runs a channel of daily coding and system-design Shorts that walks the computer-engineering syllabus. Publishing to YouTube Shorts, TikTok and Facebook Reels takes one tap, and \emph{Regenerate with notes} feeds review feedback back to the writer}
+        \resumeItem{Researched what makes developer Shorts get watched (topic and title framing, a hook in the first two seconds, completion rate) and built the findings into the script writer: hook-first scripts, readable captions and a 40-second cap for code videos}
+        \resumeItem{Supports several LLM providers with schema validation (Zod) and fallback. Covered by 158 tests. The README is a full setup guide that others can follow and remix}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {\textbf{Taraju} -- Market analytics for NEPSE stocks and precious metals}{2026}
+      {Next.js 16, React 19, TypeScript, PostgreSQL 18 + TimescaleDB, Python, Docker}{}
+      \resumeItemListStart
+        \resumeItem{Built a full-stack analytics app on Postgres/TimescaleDB that ingests 15 years of exchange price history, gold and silver prices, central-bank rates and real yields through scheduled jobs}
+        \resumeItem{Built a Next.js front end for live markets, a stock screener, a goal planner and a rule-based \emph{Ask Taraju} assistant. Documented design decisions in 18 ADRs and wrote a research report on the data behind it}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {\textbf{job-scout} -- AI-ranked remote job finder}{2026}
+      {Cloudflare Workers, D1 (SQL), Chrome Extensions, Claude API, GitHub Actions}{}
+      \resumeItemListStart
+        \resumeItem{An LLM drafts a personal search metric from the user's resume. A daily scraper collects about 1,700 jobs from Ashby, Greenhouse and remote job boards, and a Worker scores each job against the metric and explains why it ranked where it did}
+        \resumeItem{Built an apply assistant that fills Greenhouse and Ashby forms with drafted answers. The user reviews them and submits; personal data stays in the browser}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {\textbf{UniPiP} -- Pop any browser video call into a floating window}{2026}
+      {TypeScript, Browser Extensions, WebRTC}{}
+      \resumeItemListStart
+        \resumeItem{Browser extension built on the Document Picture-in-Picture API. It reuses the call's live WebRTC \texttt{MediaStream} in a new window, so nothing is captured or re-encoded}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------OTHER PROJECTS-----------
+\section{Other Projects}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {\textbf{Inventory Management System}}{}
+      {Django, Python, PostgreSQL, HTML, CSS, JS}{}
+      \resumeItemListStart
+        \resumeItem{Developed a full-featured Inventory Management System using Django to track and manage university inventory items}
+        \resumeItem{Built interactive dashboards and visual reports for real-time tracking, with an interface designed for non-technical staff}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {\textbf{3D Model Generation using Gaussian Splatting}}{}
+      {Python, PyTorch, CUDA, JS}{}
+      \resumeItemListStart
+        \resumeItem{Developed a system to generate high-quality 3D models from 2D images using Gaussian Splatting}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: TypeScript, JavaScript, Python, SQL, Go (Golang), C} \\
+     \textbf{Frontend}{: React, Next.js, Remotion (programmatic video), Tailwind CSS, Browser Extensions} \\
+     \textbf{Backend \& Data}{: PostgreSQL (TimescaleDB), Node.js, Express.js, REST APIs, Cloudflare Workers / D1, MongoDB} \\
+     \textbf{AI}{: LLM APIs (Claude, DeepSeek), RAG, vector embeddings, LangChain, structured output with Zod} \\
+     \textbf{Infra \& Tools}{: GitHub Actions, Docker, Nginx, AWS (EC2, S3), VPS hosting, Cloudflare, Bash, Git}
+    }}
+ \end{itemize}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {IOE Pulchowk Campus}{2019 -- 2023}
+      {Bachelor's in Computer Engineering}{Lalitpur, Nepal}
+      \resumeItemListStart
+        \resumeItem{Coursework: Data Structures \& Algorithms, Computer Architecture, Distributed Systems, Computer Networks, Calculus, Linear Algebra, Probability and Statistics}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\end{document}

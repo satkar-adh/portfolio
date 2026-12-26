@@ -1,0 +1,21 @@
+---
+import { file } from "@lib/utils"
+import TwinklingStars from "@components/TwinklingStars.astro"
+import MeteorShower from "@components/MeteorShower.astro"
+---
+<div aria-hidden="true">
+  <div class="absolute inset-0 block dark:hidden">
+    <div id="particles1" class="fixed inset-0"></div>
+    <div id="particles2" class="fixed inset-0"></div>
+    <div id="particles3" class="fixed inset-0"></div>
+  </div>
+  <div class="absolute inset-0 bg-black hidden dark:block">
+    <div id="stars1" class="fixed inset-0"></div>
+    <div id="stars2" class="fixed inset-0"></div>
+    <div id="stars3" class="fixed inset-0"></div>
+  </div>
+  <div id="galaxy" class="fixed inset-0">
+    <div class="hidden dark:block motion-reduce:!hidden"><TwinklingStars /><MeteorShower /></div>
+  </div>
+</div>
+<script is:inline src={file("/js/bg.js")}></script>

@@ -1,0 +1,71 @@
+---
+import { file } from "@lib/utils"
+import { SITE, NAV } from "@data/site"
+import Container from "@components/Container.astro"
+
+const round =
+  "size-9 rounded-full p-2 items-center justify-center hover:bg-black/5 dark:hover:bg-white/20 stroke-current hover:stroke-black hover:dark:stroke-white border border-black/10 dark:border-white/25 blend"
+---
+
+<header id="header" class="fixed top-0 w-full h-16 z-50">
+  <Container size="md">
+    <div class="h-full flex items-center justify-between">
+      <a href="#top" class="font-semibold hover:text-black dark:hover:text-white blend">{SITE.name}</a>
+      <nav aria-label="Main" class="hidden md:flex items-center text-sm gap-1">
+        {NAV.map((item) => (
+          <a href={item.href} data-nav class="nav-link h-8 rounded-full px-3 flex items-center blend">{item.text}</a>
+        ))}
+      </nav>
+      <div class="flex gap-1">
+        <button data-theme-button aria-label="Toggle light and dark theme" class:list={["flex", round]}>
+          <svg class="size-full block dark:hidden"><use href={file("/ui.svg#sun")}></use></svg>
+          <svg class="size-full hidden dark:block"><use href={file("/ui.svg#moon")}></use></svg>
+        </button>
+        <button id="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="drawer" class:list={["flex md:hidden", round]}>
+          <svg class="menu-open size-full"><use href={file("/ui.svg#menu")}></use></svg>
+          <svg class="menu-close size-full"><use href={file("/ui.svg#x")}></use></svg>
+        </button>
+      </div>
+    </div>
+  </Container>
+</header>
+
+<div id="drawer" class="fixed inset-0 z-40 hidden flex-col items-center justify-center md:!hidden bg-neutral-100 dark:bg-neutral-900">
+  <nav aria-label="Mobile" class="flex flex-col items-center gap-3 text-lg">
+    {NAV.map((item) => (
+      <a href={item.href} class="px-4 py-2 rounded-full hover:bg-black/5 dark:hover:bg-white/20 blend">{item.text}</a>
+    ))}
+  </nav>
+</div>
+
+<style>
+  .menu-close, [aria-expanded="true"] .menu-open { display: none; }
+  [aria-expanded="true"] .menu-close { display: block; }
+  .nav-link:hover { @apply bg-black/5 dark:bg-white/20 text-black dark:text-white; }
+  .nav-link[aria-current] { @apply bg-black dark:bg-white text-white dark:text-black; }
+</style>
+
+<script>
+  const button = document.getElementById("menu-button")!
+  const drawer = document.getElementById("drawer")!
+  function setMenu(open: boolean) {
+    button.setAttribute("aria-expanded", String(open))
+    drawer.classList.toggle("hidden", !open)
+    drawer.classList.toggle("flex", open)
+  }
+  button.addEventListener("click", () => setMenu(button.getAttribute("aria-expanded") !== "true"))
+  drawer.addEventListener("click", (e) => { if ((e.target as Element).closest("a")) setMenu(false) })
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false) })
+
+  // Highlight the section being read.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-nav]")]
+  const sections = links.map((a) => document.querySelector<HTMLElement>(a.hash)!)
+  function mark() {
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4
+    let current = sections.findLastIndex((s) => s.getBoundingClientRect().top < innerHeight / 3)
+    if (atEnd) current = sections.length - 1
+    links.forEach((a, i) => (i === current ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")))
+  }
+  document.addEventListener("scroll", mark, { passive: true })
+  mark()
+</script>
